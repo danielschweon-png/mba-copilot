@@ -770,6 +770,34 @@ def generate_answer(
     return response.choices[0].message.content or ""
 
 
+# The no-documents comparison: the same model with a generic assistant prompt and no
+# excerpts, the way a general chatbot would answer. Shown beside the RAG answer when the
+# student turns on "Compare with plain AI" in the chat.
+PLAIN_SYSTEM_PROMPT = "You are a helpful assistant."
+
+
+def generate_plain_answer(
+    question: str,
+    history: list[dict[str, Any]] | None = None,
+    chat_model: str | None = None,
+) -> str:
+    """Answer one question without the student's documents, for side-by-side comparison."""
+    messages = [{"role": "system", "content": PLAIN_SYSTEM_PROMPT}]
+    messages += [
+        {"role": str(m["role"]), "content": str(m["content"])}
+        for m in history or []
+        if m.get("role") in ("user", "assistant")
+    ]
+    messages.append({"role": "user", "content": question})
+    response = get_openai().chat.completions.create(
+        model=chat_model or config.CHAT_MODEL,
+        messages=cast("list[ChatCompletionMessageParam]", messages),
+        temperature=0.3,
+        max_tokens=1000,
+    )
+    return response.choices[0].message.content or ""
+
+
 # =============================================================================
 # API Models
 # =============================================================================
@@ -791,6 +819,7 @@ class ChatRequest(BaseModel):
     history: list[dict[str, Any]] | None = None
     settings: ChatSettings | None = None
     document_ids: list[str] | None = None
+    compare: bool = False  # Also answer without documents, for the side-by-side view
 
 
 class ChatResponse(BaseModel):
@@ -799,6 +828,7 @@ class ChatResponse(BaseModel):
     answer: str
     sources: list[dict[str, Any]]
     weak_matches: bool = False  # No passage reached the minimum relevance: closest ones sent
+    plain_answer: str | None = None  # The no-documents answer, when compare was asked for
 
 
 class DocumentMove(BaseModel):
@@ -843,15 +873,39 @@ async def chat(request: ChatRequest) -> ChatResponse:
             similar, top_k=settings.top_k, min_score=settings.min_score
         )
 
-        answer = generate_answer(
-            request.message,
-            excerpts=context_chunks,
-            history=request.history,
-            chat_model=settings.chat_model,
-            system_prompt=settings.system_prompt,
-            weak_matches=weak,
-            nothing_selected=nothing_selected,
-        )
+        plain_answer: str | None = None
+        if request.compare:
+            import asyncio
+
+            # Both answers at once, so comparing doesn't double the wait.
+            answer, plain_answer = await asyncio.gather(
+                asyncio.to_thread(
+                    generate_answer,
+                    request.message,
+                    context_chunks,
+                    request.history,
+                    settings.chat_model,
+                    settings.system_prompt,
+                    weak,
+                    nothing_selected,
+                ),
+                asyncio.to_thread(
+                    generate_plain_answer,
+                    request.message,
+                    request.history,
+                    settings.chat_model,
+                ),
+            )
+        else:
+            answer = generate_answer(
+                request.message,
+                excerpts=context_chunks,
+                history=request.history,
+                chat_model=settings.chat_model,
+                system_prompt=settings.system_prompt,
+                weak_matches=weak,
+                nothing_selected=nothing_selected,
+            )
 
         # Return sources from context_chunks (what was actually used)
         sources = [
@@ -865,7 +919,9 @@ async def chat(request: ChatRequest) -> ChatResponse:
             for c in context_chunks
         ]
 
-        return ChatResponse(answer=answer, sources=sources, weak_matches=weak)
+        return ChatResponse(
+            answer=answer, sources=sources, weak_matches=weak, plain_answer=plain_answer
+        )
 
     except HTTPException:
         raise
