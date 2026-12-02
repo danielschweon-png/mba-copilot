@@ -781,12 +781,16 @@ def generate_plain_answer(
     history: list[dict[str, Any]] | None = None,
     chat_model: str | None = None,
 ) -> str:
-    """Answer one question without the student's documents, for side-by-side comparison."""
+    """Answer one question without the student's documents, for side-by-side comparison.
+
+    Only the student's earlier questions go along: the assistant turns in the history are
+    RAG answers that quote the documents, and the plain side must not see them.
+    """
     messages = [{"role": "system", "content": PLAIN_SYSTEM_PROMPT}]
     messages += [
-        {"role": str(m["role"]), "content": str(m["content"])}
+        {"role": "user", "content": str(m["content"])}
         for m in history or []
-        if m.get("role") in ("user", "assistant")
+        if m.get("role") == "user"
     ]
     messages.append({"role": "user", "content": question})
     response = get_openai().chat.completions.create(
