@@ -142,6 +142,8 @@ export default function Home() {
   const [diagnostics, setDiagnostics] = useState<DiagnosticsResult | null>(null);
   const [settings, setSettings] = useState<ChatSettings>(DEFAULT_SETTINGS);
   const [expandedSources, setExpandedSources] = useState<Set<number>>(new Set());
+  // Compare with plain AI: also ask the model without documents and show both answers.
+  const [compareMode, setCompareMode] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
   // The latest lists, for code that reads them after an await or from a callback made
@@ -272,6 +274,7 @@ export default function Home() {
           history: messages.map(({ role, content }) => ({ role, content })), // Only send role and content, not sources
           settings: settings,
           document_ids: scope,
+          compare: compareMode,
         }),
       });
 
@@ -288,6 +291,7 @@ export default function Home() {
           content: data.answer,
           sources: data.sources,
           weakMatches: data.weak_matches,
+          plainAnswer: data.plain_answer ?? undefined,
         },
       ]);
     } catch (err) {
@@ -947,7 +951,7 @@ export default function Home() {
                     className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[90%] sm:max-w-[85%] ${
+                      className={`${msg.plainAnswer ? 'w-full' : 'max-w-[90%] sm:max-w-[85%]'} ${
                         msg.role === 'user'
                           ? 'bg-columbia-600 text-white'
                           : 'bg-white border border-slate-200'
@@ -958,7 +962,24 @@ export default function Home() {
                           msg.role === 'user' ? 'text-white' : 'text-slate-700'
                         }`}
                       >
-                        <ReactMarkdown>{msg.content}</ReactMarkdown>
+                        {msg.plainAnswer ? (
+                          <div className="grid gap-4 md:grid-cols-2">
+                            <div>
+                              <p className="mb-2 text-xs font-semibold text-columbia-700">
+                                With your documents (RAG)
+                              </p>
+                              <ReactMarkdown>{msg.content}</ReactMarkdown>
+                            </div>
+                            <div className="border-t border-slate-200 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-4">
+                              <p className="mb-2 text-xs font-semibold text-amber-700">
+                                Plain AI, no documents
+                              </p>
+                              <ReactMarkdown>{msg.plainAnswer}</ReactMarkdown>
+                            </div>
+                          </div>
+                        ) : (
+                          <ReactMarkdown>{msg.content}</ReactMarkdown>
+                        )}
                       </div>
                       {msg.sources && msg.sources.length > 0 && (
                         <div className="mt-4 pt-4 border-t border-slate-200">
@@ -1030,6 +1051,17 @@ export default function Home() {
 
           {/* Input */}
           <div className="border-t border-slate-200 bg-white p-4">
+            <div className="max-w-3xl mx-auto mb-2 flex justify-end">
+              <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={compareMode}
+                  onChange={(e) => setCompareMode(e.target.checked)}
+                  className="h-4 w-4 accent-columbia-600"
+                />
+                Compare with plain AI (no documents)
+              </label>
+            </div>
             <form onSubmit={handleSubmit} className="max-w-3xl mx-auto flex gap-3">
               <input
                 type="text"

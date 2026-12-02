@@ -5,6 +5,7 @@ export interface Message {
   content: string;
   sources?: Source[];
   weakMatches?: boolean; // No passage reached the minimum relevance: sources are the closest ones
+  plainAnswer?: string; // The same question answered without documents (Compare with plain AI)
 }
 
 export interface Source {
@@ -26,12 +27,14 @@ export interface ChatRequest {
   history?: { role: string; content: string }[];
   settings?: ChatSettings;
   document_ids?: string[]; // Filter to specific documents
+  compare?: boolean; // Also answer without documents, for the side-by-side view
 }
 
 export interface ChatResponse {
   answer: string;
   sources: Source[];
   weak_matches?: boolean;
+  plain_answer?: string | null;
 }
 
 export interface UploadResponse {
