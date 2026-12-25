@@ -6,7 +6,7 @@ import { planEnvPush, vercelEnvAddArgs, redact } from './env-push-lib.mjs';
 const EXAMPLE = [
   'AUTH_SECRET=your-random-secret-here',
   'AUTH_PASSWORD=your-secure-password-here',
-  'OPENAI_API_KEY=your-instructor-provided-key',
+  'OPENAI_API_KEY=your-ai-key',
   'OPENAI_BASE_URL=https://cbsai.business.columbia.edu/api/v1',
   'PINECONE_API_KEY=xxxxxxxxxxxx',
   'PINECONE_INDEX=mba-copilot',

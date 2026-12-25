@@ -1,7 +1,7 @@
 [project]
 name = "mba-copilot"
 version = "1.0.0"
-description = "Personal AI copilot for MBA students - RAG-powered document Q&A"
+description = "Personal AI copilot - RAG-powered document Q&A"
 authors = [{ name = "Malek Ben Sliman", email = "malekbensliman@gmail.com" }]
 readme = "README.md"
 requires-python = ">=3.12"

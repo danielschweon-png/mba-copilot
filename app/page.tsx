@@ -194,7 +194,7 @@ export default function Home() {
         const data: DocumentsResponse = await res.json();
         const docs = data.documents || [];
         setDocuments(docs);
-        // Tick every document except the ones the student unticked on an earlier visit.
+        // Tick every document except the ones the user unticked on an earlier visit.
         setSelectedDocIds(restoreSelection(docs.map((d) => d.id), readStoredList(DESELECTED_KEY)));
         setDocumentsLoaded(true);
         setDocumentsError(null);
@@ -207,7 +207,7 @@ export default function Home() {
     setDocumentsError("Couldn't load your documents. Reload the page to try again.");
   }, []);
 
-  // Load settings and the student's empty folders on mount
+  // Load settings and the user's empty folders on mount
   useEffect(() => {
     // localStorage only exists in the browser, so it can't seed the initial
     // (server-rendered) state; syncing it in once after mount is intended.
@@ -606,7 +606,7 @@ export default function Home() {
     e.target.value = '';
   };
 
-  // Every tick change the student makes goes through here, so what they unticked is
+  // Every tick change the user makes goes through here, so what they unticked is
   // remembered across reloads. Only a user change writes it: the empty first render
   // can't wipe the stored list.
   const changeSelection = (ids: string[]) => {
@@ -629,7 +629,7 @@ export default function Home() {
   };
 
   // Save new paths for documents (moves between folders, folder renames). Resolves to the
-  // moves that were saved and, unless all were, a message for the student.
+  // moves that were saved and, unless all were, a message for the user.
   const moveDocuments = async (moves: DocMove[]): Promise<MoveOutcome> => {
     try {
       const res = await fetch('/api/backend/documents/move', {
@@ -828,7 +828,7 @@ export default function Home() {
 
           {/* Document Tree */}
           <div className="flex-1 overflow-y-auto p-4">
-            {/* Always shown, so a student can create folders before uploading anything */}
+            {/* Always shown, so a user can create folders before uploading anything */}
             <DocumentTree
               documents={documents}
               selectedIds={selectedDocIds}
@@ -928,8 +928,8 @@ export default function Home() {
                   Welcome to MBA Copilot
                 </h2>
                 <p className="text-slate-600 mb-8">
-                  Upload your course materials and ask questions. I&apos;ll help you understand
-                  concepts, summarize readings, and prepare for discussions.
+                  Upload your documents and ask questions. I&apos;ll answer from them, show you
+                  where each answer came from, and help you weigh the options.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {suggestedQuestions.map((q, i) => (

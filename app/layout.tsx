@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
   title: 'MBA Copilot',
-  description: 'Your personal AI assistant for MBA coursework',
+  description: 'A personal AI assistant that answers from your own documents',
 };
 
 export default function RootLayout({

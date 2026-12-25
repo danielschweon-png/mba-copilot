@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// `npm run keys` — a page on this computer where a student pastes their keys,
+// `npm run keys` — a page on this computer where a user pastes their keys,
 // so nobody edits a hidden .env file and no key ever passes through a coding
 // agent's chat. Saving writes .env, makes AUTH_SECRET, tests both keys,
 // creates the Pinecone index, and (once the folder is linked to Vercel) sends
@@ -219,7 +219,7 @@ function page(nonce) {
     </fieldset>
     ${field('aiKey', 'OPENAI_API_KEY', 'AI key', 'Copy it from the site you picked above, or from where you saved it.')}
     ${field('pineconeKey', 'PINECONE_API_KEY', 'Pinecone key', 'The key Pinecone showed you when you signed up. Lost it? At <a href="https://app.pinecone.io" target="_blank" rel="noopener">app.pinecone.io</a>, click <strong>API keys</strong>, then <strong>+ API key</strong>, and copy the new key.')}
-    ${field('password', 'AUTH_PASSWORD', 'Password for your site', 'You type this to sign in to your copilot, and you can share it with classmates. Use at least 8 characters, and don’t reuse a personal password.')}
+    ${field('password', 'AUTH_PASSWORD', 'Password for your site', 'You type this to sign in to your copilot, and you can share it with people you trust. Use at least 8 characters, and don’t reuse a personal password.')}
     <button class="save" type="submit">Save and test my keys</button>
   </form>
   <p id="status" role="status" aria-live="polite"></p>

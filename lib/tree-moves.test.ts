@@ -98,7 +98,7 @@ test('a rename onto an existing folder is refused instead of merging the two', (
   assert.deepEqual(planRenameFolder(docs, 'Week 1', 'Week 2'), {
     error: 'A folder named "Week 2" is already at the top level.',
   });
-  // An empty folder the student created counts too.
+  // An empty folder the user created counts too.
   assert.deepEqual(planRenameFolder(docs, 'Week 1', 'Drafts', ['Drafts']), {
     error: 'A folder named "Drafts" is already at the top level.',
   });

@@ -13,7 +13,7 @@ const plural = (count: number, word: string): string =>
 
 /**
  * The status line and, when something failed, the error the page shows after a batch.
- * The error carries the first failure's reason, so a student whose Blob store is set up
+ * The error carries the first failure's reason, so a user whose Blob store is set up
  * wrong sees what to fix instead of only a count.
  */
 export function summarizeUploads(outcome: UploadOutcome): { status: string; error: string | null } {

@@ -1,4 +1,4 @@
-# mise configuration for mba-copilot (optional — for maintainers)
+# mise configuration for mba-copilot (optional)
 #
 # The cross-platform entry point is `npm run <script>` (see package.json), which
 # works in PowerShell and zsh alike with just Node + uv installed. mise is an

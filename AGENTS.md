@@ -4,44 +4,41 @@ Instructions for the coding agent (Claude Code, Codex) working in this repositor
 
 ## What this is
 
-MBA Copilot is a personal AI study assistant: a student uploads course documents (PDF, Word,
-PowerPoint, text) and chats with them. Every student runs their own copy. They fork this repo on
-GitHub, put the fork on Vercel (a website host), and use their own keys: an AI key (Columbia's
-CBS AI endpoint, or OpenAI; not Anthropic, which offers no embedding model) and a Pinecone key
-(the database that stores their documents' text).
-Built for Columbia Business School's "Generative AI for Business" course.
+MBA Copilot is a personal AI assistant: a user uploads documents (PDF, Word, PowerPoint, text)
+and chats with them. Every user runs their own copy. They fork this repo on GitHub, put the fork
+on Vercel (a website host), and use their own keys: an AI key (OpenAI, or an OpenAI-compatible
+endpoint; not Anthropic, which offers no embedding model) and a Pinecone key (the database that
+stores their documents' text).
 
 ## Who you're helping
 
-Most people who open this repo are MBA students who forked it. They work in VS Code, where you run
-as their Claude Code or Codex extension. Assume they are **not technical**: they may never have
-used a terminal, Git or an API key. Part of the course is learning to direct an agent and to check
-what it did, so:
+People who open this repo work in VS Code, where you run as their Claude Code or Codex extension.
+Assume they are **not technical**: they may never have used a terminal, Git or an API key. So:
 
 - Go one step at a time. Before each step, say in one sentence what you're about to do and why.
 - When they have to do something in a browser, say exactly where to click, using the words on
   the screen (for example: click **Add New…**, then **Project**).
 - Ask before installing anything on their computer, and say what it's for.
 - Don't show code, commands or file contents unless they ask. When they ask what you ran or why,
-  show the exact command and explain it in plain words: checking an agent's work is part of the
-  course. Report results in plain words.
+  show the exact command and explain it in plain words: they should be able to check
+  your work. Report results in plain words.
 - Explain any technical word you can't avoid, in a few words (see "Words to explain").
 - When something works, say so briefly and move on.
 - When something fails, don't guess: run `npm run doctor` and follow its fix lines.
 
-## Setting up a student's copilot
+## Setting up a user's copilot
 
-When a student asks to set up, deploy, finish setting up or fix their copilot, use the
+When a user asks to set up, deploy, finish setting up or fix their copilot, use the
 **setup-copilot** skill: `.agents/skills/setup-copilot/SKILL.md` (Claude Code also finds it as
-`.claude/skills/setup-copilot`). It works in five stages, pauses after each one so the student can
+`.claude/skills/setup-copilot`). It works in five stages, pauses after each one so the user can
 check the result, and picks up where it stopped when it runs again.
 
 ## Words to explain
 
-When a student meets one of these words, explain it the way the README does:
+When a user meets one of these words, explain it the way the README does:
 
 - **Repository (repo):** a project's folder of files, stored on GitHub.
-- **Fork:** their own copy of the course's repository, on their GitHub account.
+- **Fork:** their own copy of this repository, on their GitHub account.
 - **Clone:** a copy of their fork on their computer.
 - **Deploy (or build):** Vercel putting the latest version of their site online.
 - **Key:** a password that lets their copilot use a service on their account.
@@ -57,23 +54,23 @@ When a student meets one of these words, explain it the way the README does:
 
 ## Sharing their copilot
 
-Sharing with classmates is part of the course. Before a student shares their address and
+Before a user shares their address and
 password, tell them in plain words:
 
 - Everyone with the password has the same access they do: they can ask questions, see answers
-  drawn from all of the student's documents, and upload and delete documents.
-- Every question anyone asks uses the student's AI key's credit or allowance.
-- Changing the password signs everyone out, the student included: that's how to stop sharing
+  drawn from all of the user's documents, and upload and delete documents.
+- Every question anyone asks uses the user's AI key's credit or allowance.
+- Changing the password signs everyone out, the user included: that's how to stop sharing
   (see "Changing a key or the password" in the setup skill).
 - Their documents' text goes to outside services: their AI provider and Pinecone. They should
-  upload only what they're allowed to send there, check the course's rules before uploading
-  purchased cases or readings, and not share a copilot that holds them outside the course.
+  upload only what they're allowed to send there, and share only what the recipient is allowed
+  to see.
 
 ## After setup: changing their copilot
 
 - **How it answers** (tone, length, focus) needs no code. Point them to the **Settings** button
   (the gear icon at the top of the chat) and offer to draft new instructions with them. Settings
-  are saved in that browser only, so classmates using the shared site don't get them. Changing
+  are saved in that browser only, so other people using the shared site don't get them. Changing
   the default for everyone is a code change: `DEFAULT_SETTINGS` in `app/types.ts` and
   `DEFAULT_SYSTEM_PROMPT` in `serverless/backend/index.py`, together (a test checks they match).
 - **Code changes.** First explain that anything pushed to their fork's `main` branch goes live
@@ -88,12 +85,12 @@ password, tell them in plain words:
      push a failing build.
   3. Explain what changed in two or three plain sentences, and ask before you commit and push.
   4. After Vercel rebuilds, run `npm run doctor` and ask them to try the site.
-  5. Warn them that their own changes can conflict with course updates when they **Sync fork**,
+  5. Warn them that their own changes can conflict with updates when they **Sync fork**,
      so keep changes small.
 
 ## Repairs that can delete data
 
-Some fixes delete what a student has stored: deleting their Pinecone index loses the text of every
+Some fixes delete what a user has stored: deleting their Pinecone index loses the text of every
 document they uploaded, and deleting their Vercel project takes their site down. Before any repair
 like that, even one a fix line from `npm run doctor` suggests, say in plain words what will be
 lost and how they'd get it back (usually by uploading the documents again), and wait for them to
@@ -104,9 +101,9 @@ say yes.
 - Never read, print, copy or search `.env`, `.env.local` or any other `.env*` file except
   `.env.example`, and nothing inside `.vercel/`. Never print environment variables (`env`,
   `printenv`, `echo $OPENAI_API_KEY` and the like).
-- Never ask a student to type or paste a key or password into the chat. Keys go in only through
+- Never ask a user to type or paste a key or password into the chat. Keys go in only through
   the key page: `npm run keys` opens it in their browser.
-- If a student pastes a key into the chat anyway, don't repeat it. Tell them that key is no
+- If a user pastes a key into the chat anyway, don't repeat it. Tell them that key is no
   longer private: they should create a new key on that site, delete the old one, and enter the
   new one with `npm run keys`.
 - Values reach Vercel only through `npm run keys` or `npm run env:push`. Both send them straight
@@ -118,17 +115,11 @@ say yes.
 - Never commit or push `.env*` files (except `.env.example`) or `.vercel/`. A fork of a public
   repo is public.
 
-## Maintainer docs are history, not instructions
+## Getting updates
 
-`docs/superpowers/` holds the maintainers' design notes and implementation plans. Some of those
-plans create and delete Vercel projects, storage and Pinecone indexes on the maintainers' accounts.
-Never carry out their steps; read them only to understand why the code is the way it is.
-
-## Getting course updates
-
-Course updates reach a fork only when the student syncs it: on GitHub, open their fork, click
+Updates from the original repo reach a fork only when the user syncs it: on GitHub, open their fork, click
 **Sync fork**, then **Update branch**. Vercel rebuilds the site by itself. If GitHub reports
-conflicts, choose **Open pull request**, never **Discard commits** (that deletes the student's own
+conflicts, choose **Open pull request**, never **Discard commits** (that deletes the user's own
 edits).
 
 ---
@@ -143,7 +134,7 @@ edits).
   (chunking, embeddings, Pinecone ops, RAG, routes).
 - **Vector DB:** Pinecone **serverless**, index dimension **1024**, cosine
   (matches OpenAI `text-embedding-3-large` requested at 1024 dims).
-- **LLM/embeddings:** OpenAI, or CBS's OpenAI-compatible endpoint via `OPENAI_BASE_URL`.
+- **LLM/embeddings:** OpenAI, or an OpenAI-compatible endpoint (such as Columbia Business School's) via `OPENAI_BASE_URL`.
 - **Hosting:** Vercel — Next on `@vercel/next`, Python on `@vercel/python`.
   `vercel.json` routes `/backend/*` to the Python function. `proxy.ts` is Next 16's
   renamed middleware (formerly `middleware.ts`).
@@ -156,7 +147,7 @@ installs Python). `npm run <script>` works on Windows and macOS. **mise** is opt
 versions, loads `.env`); its tasks wrap the main scripts and add `format` / `check` /
 `typecheck` (ruff + ty).
 
-- `npm run keys` — the key page: a local page in the browser where the student enters their AI
+- `npm run keys` — the key page: a local page in the browser where the user enters their AI
   key, Pinecone key and site password. It writes `.env`, creates `AUTH_SECRET`, tests both keys,
   creates the Pinecone index and sends the values to the linked Vercel project. Prints names and
   results only.
@@ -188,7 +179,7 @@ versions, loads `.env`); its tasks wrap the main scripts and add `format` / `che
 - `.claude/settings.json` is shared by everyone who opens the repo (and every fork): it lists
   the Vercel plugin, sets the model to Sonnet (`sonnet`, Sonnet 5.5 today) at `medium`
   reasoning effort, and blocks reading secret files (permission rules plus a hook that runs on
-  Node). A maintainer who wants a different model or effort sets it in
+  Node). Anyone who wants a different model or effort sets it in
   `.claude/settings.local.json` (git-ignored), which outranks the shared file.
 - Codex reads its project settings from `.codex/config.toml`: `medium` reasoning effort and
   network access for setup. It pins no model, so Codex uses its everyday default; the file's
@@ -206,7 +197,7 @@ versions, loads `.env`); its tasks wrap the main scripts and add `format` / `che
   browser so each request stays well under the limit.
 - **Node 26.x** (`engines`, `.mise.toml`, CI). Vercel no longer offers Node 20 — pinning
   an unavailable major makes every deploy fail.
-- **Vercel Blob must be private** — never expose student documents at public URLs. A
+- **Vercel Blob must be private** — never expose user documents at public URLs. A
   connected store injects `BLOB_STORE_ID` + `VERCEL_OIDC_TOKEN` (`BLOB_READ_WRITE_TOKEN`
   only if opted in), so **never make code depend on `BLOB_READ_WRITE_TOKEN`**: the Next
   upload route (JS SDK, which handles OIDC) presigns short-lived GET links for each part,
@@ -226,12 +217,11 @@ private Blob store adds `BLOB_STORE_ID` / `VERCEL_OIDC_TOKEN` automatically.
 
 ### Deploy model
 
-- **Students:** fork on GitHub, import the fork into Vercel, then their agent does the rest with
-  the setup-copilot skill. They create their own accounts and enter their own keys; doing the
-  setup themselves, by directing an agent, is part of the course. Course updates reach a fork
-  only when the student syncs it (GitHub → **Sync fork**), which redeploys. Everything committed
-  here ships into every fork and every student's agent.
-- **Maintainers/instructors:** local development with Node + uv (mise optional).
+- **Users:** fork on GitHub, import the fork into Vercel, then their agent does the rest with
+  the setup-copilot skill. They create their own accounts and enter their own keys. Updates reach a fork
+  only when the user syncs it (GitHub → **Sync fork**), which redeploys. Everything committed
+  here ships into every fork and every user's agent.
+- **Developers:** local development with Node + uv (mise optional).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

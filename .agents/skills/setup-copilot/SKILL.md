@@ -1,30 +1,30 @@
 ---
 name: setup-copilot
-description: Set up, finish setting up, or repair a student's MBA Copilot — from a fresh clone of their fork to a working site on Vercel — in five stages that each pause so the student can check the result. Use when the student says "Set up my MBA Copilot", "continue setup", "deploy my copilot", asks to change a key or password, or says their copilot isn't working.
+description: Set up, finish setting up, or repair a user's MBA Copilot — from a fresh clone of their fork to a working site on Vercel — in five stages that each pause so the user can check the result. Use when the user says "Set up my MBA Copilot", "continue setup", "deploy my copilot", asks to change a key or password, or says their copilot isn't working.
 ---
 
 # Set up an MBA Copilot
 
-You're helping a student who is probably **not technical** put their own MBA Copilot online.
+You're helping a user who is probably **not technical** put their own MBA Copilot online.
 They forked this repo on GitHub, cloned their fork to this folder and opened it in VS Code, where
 you run as their Claude Code or Codex extension. By the end, their copilot runs on Vercel at their
 own web address, with their own keys.
 
 ## How to run this
 
-- **On a fresh start** (no stage done yet), first tell the student what they need: their GitHub,
+- **On a fresh start** (no stage done yet), first tell the user what they need: their GitHub,
   Vercel and Pinecone accounts and their two keys (README Steps 1–3), and a computer where they
   can install software (a locked-down work laptop may block it). Setup takes about an hour, and
   they can stop after any stage and say "continue setup" later.
 - Work through the stages in order, and start each one with its number and name, as the README
-  shows them ("Stage 3 of 5: your keys"), so the student can find their place there. **After
-  each stage, stop.** Tell the student the one thing to look at (each stage's **Pause** says
+  shows them ("Stage 3 of 5: your keys"), so the user can find their place there. **After
+  each stage, stop.** Tell the user the one thing to look at (each stage's **Pause** says
   what) and end with: "When that looks right, type **continue**." Don't start the next stage
   before they do.
 - Before each step, say in one sentence what you're doing and why. Report results in plain
   words; don't show commands or code unless they ask. If they ask what you ran or why, show the
-  exact command and explain it: checking your work is part of the course.
-- Before your first command, tell the student that your panel will ask their permission before
+  exact command and explain it: they should be able to check your work.
+- Before your first command, tell the user that your panel will ask their permission before
   each command, and give them the rule: during setup that's normal, so allow it when it matches
   what you just said you'd do; say no and ask you to explain if a request mentions deleting
   something or doesn't match.
@@ -41,12 +41,12 @@ own web address, with their own keys.
 - Run long commands (`npm install`, `npx vercel login`, `npm run keys`, `npx vercel deploy`) with
   the longest timeout your tool allows (10 minutes in Claude Code).
 - On Windows, commands run in PowerShell. Codex: these steps need internet access; if a command
-  fails with a network error, ask the student to allow it with network access.
+  fails with a network error, ask the user to allow it with network access.
 
 ## Where are we?
 
 Run this check first, every time, then start at the first stage that isn't done. Tell the
-student which stages are already done ("You already finished stages 1 and 2, so we'll pick up at
+user which stages are already done ("You already finished stages 1 and 2, so we'll pick up at
 stage 3: your keys.").
 
 1. **Stage 1 is done** when `node --version` shows v26 or newer, `git --version` works, a
@@ -54,12 +54,12 @@ stage 3: your keys.").
 2. **Stage 2 is done** when the file `.vercel/project.json` exists. Check that it exists; don't
    open it. A folder left from an earlier attempt can point at the wrong project, and stage 3
    would send the keys there: the "Linked to your Vercel project" line of `npm run doctor` names
-   the project, so ask the student whether that's the one they imported. If not, relink with
+   the project, so ask the user whether that's the one they imported. If not, relink with
    `npx vercel link --yes --project <the right name>`.
 3. **Stages 3–5:** run `npm run doctor`. It checks the keys, the Pinecone index, the values on
    Vercel, the file store and the site, and prints ✓ or ✗ for each with a fix. Stage 3 is done
    when the key, index and Vercel lines pass; stage 4 when the file store and site lines pass;
-   stage 5 when everything passes and the student has signed in and had an answer.
+   stage 5 when everything passes and the user has signed in and had an answer.
 
 ## Stage 1 — Tools on your computer
 
@@ -67,24 +67,24 @@ Goal: Node, Git, this project's packages, and a Vercel sign-in.
 
 1. **Node comes first, before anything else.** This folder's safety check (it stops agents from
    reading the key file) runs on Node. Until Node is installed, a notice about a skipped "hook"
-   may appear. Tell the student: "You may see a warning that a safety check was skipped. That's
+   may appear. Tell the user: "You may see a warning that a safety check was skipped. That's
    expected until Node is installed." Check `node --version`. If Node
    is missing or older than v26, ask, then:
    - Mac: if Homebrew is installed (`brew --version` works), `brew install node`. Otherwise ask
-     the student to download the **LTS** installer from https://nodejs.org, open it and click
+     the user to download the **LTS** installer from https://nodejs.org, open it and click
      through it.
    - Windows: `winget install OpenJS.NodeJS.LTS`.
 
    If `node` still isn't found after installing, VS Code has to restart to see it: ask the
-   student to quit VS Code completely (Mac: **Code → Quit Visual Studio Code**; Windows: close
+   user to quit VS Code completely (Mac: **Code → Quit Visual Studio Code**; Windows: close
    its window), open it again on this folder, and say "continue setup".
 2. Check `git --version`. If Git is missing:
    - Mac: running `git --version` opens Apple's "install developer tools" window. Ask the
-     student to click **Install** and wait for it to finish (5–10 minutes), then check again.
+     user to click **Install** and wait for it to finish (5–10 minutes), then check again.
    - Windows: ask, then run `winget install --id Git.Git -e`.
 3. Run `npm install` (a few minutes; warnings are normal).
 4. Run `npx vercel login`. It opens a browser page (or prints a link and a code: give them to
-   the student). The student signs in to Vercel with GitHub and confirms.
+   the user). The user signs in to Vercel with GitHub and confirms.
 5. Run `npx vercel whoami`.
 6. **Claude Code only, optional: the Vercel plugin.** `.claude/settings.json` lists it, but
    listing doesn't install it. Setup works fine without it; it helps later (deploy status,
@@ -92,14 +92,14 @@ Goal: Node, Git, this project's packages, and a Vercel sign-in.
    then start a new conversation. If the `claude` command isn't found (the VS Code extension
    doesn't always put it on the computer's PATH), skip this step. Codex: skip this step.
 
-**Pause.** Tell the student their Vercel username and ask: is that the account you just signed
+**Pause.** Tell the user their Vercel username and ask: is that the account you just signed
 in to? Wait for "continue".
 
 ## Stage 2 — Your Vercel project
 
-Goal: a Vercel project built from the student's fork, linked to this folder.
+Goal: a Vercel project built from the user's fork, linked to this folder.
 
-1. The student does this in the browser. Tell them:
+1. The user does this in the browser. Tell them:
    1. Go to https://vercel.com/new.
    2. Under **Import Git Repository**, find **mba-copilot** and click **Import**. If it isn't
       listed, click **Adjust GitHub App Permissions** (or **Add GitHub Account**) and give
@@ -112,51 +112,51 @@ Goal: a Vercel project built from the student's fork, linked to this folder.
 3. Run `npx vercel link --yes --project <that name>`. This creates a `.vercel` folder that ties
    this folder to the project (Git ignores it; never commit it).
 
-**Pause.** Ask the student to open https://vercel.com/dashboard and check that their
+**Pause.** Ask the user to open https://vercel.com/dashboard and check that their
 **mba-copilot** project is there. Wait for "continue".
 
 ## Stage 3 — Your keys
 
-Goal: the student's keys saved on their computer and on Vercel, and their Pinecone index created.
+Goal: the user's keys saved on their computer and on Vercel, and their Pinecone index created.
 
-1. Tell the student what to have ready (README Step 3). OpenAI and Pinecone show a key only
-   once, so the student uses the copy they saved, or makes a new key:
-   - **AI key.** Columbia students: sign in at https://cbsai.business.columbia.edu and copy
-     their key. Otherwise: their saved OpenAI key, or a new one at
-     https://platform.openai.com/api-keys → **Create new secret key** (pay-as-you-go, about
-     $1–5 a semester). A Claude (Anthropic) API key won't work: besides writing answers, the
+1. Tell the user what to have ready (README Step 3). OpenAI and Pinecone show a key only
+   once, so the user uses the copy they saved, or makes a new key:
+   - **AI key.** Their saved OpenAI key, or a new one at
+     https://platform.openai.com/api-keys → **Create new secret key** (pay-as-you-go, usually a
+     few dollars). Someone with access to Columbia Business School's endpoint can use a key from
+     https://cbsai.business.columbia.edu instead. A Claude (Anthropic) API key won't work: besides writing answers, the
      copilot uses its AI key to make the embeddings that search the documents, and Anthropic
      offers no embedding model. The key page says so if they paste one.
    - **Pinecone key.** The key Pinecone showed them when they signed up (README Step 1), if they
      saved it. Otherwise a new one: https://app.pinecone.io → **API keys** → **+ API key** → a
      name such as *mba-copilot* → **Create key** → copy it. No Pinecone account yet? They sign
      up there (with GitHub, if they like) and save the key it shows them right away.
-   - **A password for their site**, at least 8 characters. They'll share it with classmates, so
-     not one they use anywhere else. Anyone with it can use their AI key's allowance and see and
+   - **A password for their site**, at least 8 characters. It shouldn't be
+     one they use anywhere else. Anyone with it can use their AI key's allowance and see and
      delete their documents, so they should share it only with people they'd trust with those.
 2. When they're ready, tell them a new tab titled **Your MBA Copilot keys** is about to open in
    their browser: a page from their own computer, not a website, and the only place they ever
    type their keys. Then run `npm run keys`. If no page opens, give them the link it prints (a
    local address, not a secret).
-3. The student pastes their keys into the page, chooses the password and clicks **Save and test
+3. The user pastes their keys into the page, chooses the password and clicks **Save and test
    my keys**. The
    page tests both keys, creates the Pinecone index `mba-copilot` (1024 dimensions) and sends
    the values to Vercel. Meanwhile the command waits; if it stops before they save, run it
    again. Anything already saved is kept.
-4. Read the script's result lines (names and ✓/✗ only). If a line failed, tell the student
+4. Read the script's result lines (names and ✓/✗ only). If a line failed, tell the user
    what it says in plain words, and run `npm run keys` again after they fix it.
 
-**Pause.** Ask the student whether the key page said **All set**. If they're curious, they can
+**Pause.** Ask the user whether the key page said **All set**. If they're curious, they can
 also open https://app.pinecone.io, go to **Database → Indexes**, and see **mba-copilot**: that's
 where their documents' text will be stored. Wait for "continue".
 
 ## Stage 4 — File storage and access
 
 Goal: a private store for uploads, a site that isn't hidden behind Vercel's own login, and a
-fresh build with the keys. You do all of this; the student only answers one question.
+fresh build with the keys. You do all of this; the user only answers one question.
 
 1. Run `npm run doctor` and read the file storage and site lines.
-2. **File store.** If the file storage line says there's no store, tell the student you're
+2. **File store.** If the file storage line says there's no store, tell the user you're
    creating a private file store: big PDFs and slide decks upload through it, it must be
    **Private** so their documents never sit at a public address, and upload pieces are deleted
    right after processing, so it stays within the free tier. Then run
@@ -165,13 +165,13 @@ fresh build with the keys. You do all of this; the student only answers one ques
    taken, use `mba-copilot-files-2`. If the line says the connected store is public, do what its
    fix says.
 3. **Vercel's login wall.** If the site line says the login wall is on, explain that Vercel's
-   own login screen would keep classmates out and their copilot already has its own password.
+   own login screen would keep out anyone they share it with, and their copilot already has its own password.
    Ask, then run `npx vercel project protection disable <project name> --sso` (the name from
    stage 2).
 4. Run `npx vercel deploy --prod --yes` to rebuild the site with their keys (2–3 minutes). Note
    the web address it prints.
 
-**Pause.** Ask the student to open their **mba-copilot** project on vercel.com and click the
+**Pause.** Ask the user to open their **mba-copilot** project on vercel.com and click the
 **Storage** tab: **mba-copilot-files** should be listed there, connected to their project. Wait
 for "continue".
 
@@ -179,7 +179,7 @@ for "continue".
 
 1. Run `npm run doctor`. Everything should pass. If not, follow its fix lines, then run it
    again.
-2. Give the student their site's address (from the deploy, or the doctor). Ask them to open it,
+2. Give the user their site's address (from the deploy, or the doctor). Ask them to open it,
    sign in with their password, start adding their documents, and ask a question that one of
    them answers. The copilot reads text only, with no OCR: scanned pages, and charts or tables
    saved as pictures, give it nothing to work from.
@@ -192,7 +192,7 @@ If yes, congratulate them, then tell them:
   "Sharing their copilot" in AGENTS.md with them.
 - To change how it answers, they use the **Settings** button (the gear icon at the top of the
   chat). Settings stay in that browser.
-- Course updates: on GitHub, open their fork, click **Sync fork**, then **Update branch**;
+- Updates: on GitHub, open their fork, click **Sync fork**, then **Update branch**;
   Vercel rebuilds the site by itself.
 - To change a key or the password later, ask you (see below).
 
@@ -200,20 +200,20 @@ If yes, congratulate them, then tell them:
 
 Run `npm run keys` (boxes they leave empty keep their saved values), then
 `npx vercel deploy --prod --yes`: Vercel uses new values only after a rebuild. A new password
-signs everyone out once the rebuild is live, the student included: everyone then signs in with
-the new one. To stop sharing their copilot, a student changes the password.
+signs everyone out once the rebuild is live, the user included: everyone then signs in with
+the new one. To stop sharing their copilot, a user changes the password.
 
 ## If something fails
 
-1. Tell the student you're checking every part of their setup, then run `npm run doctor` and do
-   what its ✗ lines say. If a fix needs the student, tell them exactly what to click. If a fix
+1. Tell the user you're checking every part of their setup, then run `npm run doctor` and do
+   what its ✗ lines say. If a fix needs the user, tell them exactly what to click. If a fix
    would delete stored data (deleting their Pinecone index, say), follow "Repairs that can
    delete data" in AGENTS.md first.
 2. Never ask for keys in the chat. To change a key, use `npm run keys`.
 3. Windows: if PowerShell says running scripts is disabled, run `npm.cmd` and `npx.cmd` instead
-   of `npm` and `npx` (or, with the student's OK,
+   of `npm` and `npx` (or, with the user's OK,
    `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`).
 4. "A **Setup needs attention** banner appears after signing in": it names the part to fix. Fix
    it, then rebuild with `npx vercel deploy --prod --yes`.
-5. Still stuck after two tries? Suggest the student sends the `npm run doctor` output to their
-   instructor. It contains no keys or passwords.
+5. Still stuck after two tries? Suggest the user opens an issue on the repository with the `npm run doctor`
+   output. It contains no keys or passwords.

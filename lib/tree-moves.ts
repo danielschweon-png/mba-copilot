@@ -168,7 +168,7 @@ export function planMoveDocument(
 
 /**
  * A new empty folder named `name` inside `parent` (`''` is the top level): its cleaned
- * path, or why it can't be made. `emptyFolders` are the student's other empty folders.
+ * path, or why it can't be made. `emptyFolders` are the user's other empty folders.
  */
 export function planNewFolder(
   docs: readonly DocRef[],
@@ -193,7 +193,7 @@ export function canMoveFolderInto(folderPath: string, targetFolder: string): boo
 
 /**
  * Move a folder, with everything inside it, into `targetFolder` (`''` is the top level).
- * `emptyFolders` are the student's empty folders, which count when checking for a clash.
+ * `emptyFolders` are the user's empty folders, which count when checking for a clash.
  * The plan's `folder` is the folder's new path.
  */
 export function planMoveFolder(
@@ -272,11 +272,11 @@ export function foldersAfterMove(
   return kept;
 }
 
-/** What saving moves did, for the tree and the student. */
+/** What saving moves did, for the tree and the user. */
 export interface MoveOutcome {
   /** The moves the backend applied. */
   saved: DocMove[];
-  /** What to tell the student when not every move was saved, or null when all were. */
+  /** What to tell the user when not every move was saved, or null when all were. */
   error: string | null;
 }
 

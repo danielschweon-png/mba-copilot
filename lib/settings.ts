@@ -3,7 +3,7 @@ import type { ChatSettings } from '../app/types.ts';
 /**
  * Default prompts the app shipped before. A browser that saved its settings kept a copy of
  * the default prompt of the day; that copy gives way to today's default, while a prompt
- * the student wrote is kept.
+ * the user wrote is kept.
  */
 export const RETIRED_DEFAULT_PROMPTS: readonly string[] = [
   `You are an intelligent assistant for MBA students. Your role is to:
@@ -52,7 +52,7 @@ export function readStoredSettings(
 }
 
 /**
- * What to save: only the settings that differ from the defaults, so a default the course
+ * What to save: only the settings that differ from the defaults, so a default that
  * changes later (a better prompt, say) still reaches this browser.
  */
 export function settingsToStore(settings: ChatSettings, defaults: ChatSettings): Partial<ChatSettings> {

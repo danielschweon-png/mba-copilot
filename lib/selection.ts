@@ -3,7 +3,7 @@
  * Free of React and Next.js imports so `node --test` runs it directly.
  */
 
-/** localStorage key holding the IDs of the documents the student unticked. */
+/** localStorage key holding the IDs of the documents the user unticked. */
 export const DESELECTED_KEY = 'mba-copilot:deselected-documents';
 
 /**
@@ -35,7 +35,7 @@ export function scopeLabel(
   return `${scope.length} selected document${scope.length === 1 ? '' : 's'}`;
 }
 
-/** After the documents load: tick every one except those the student unticked before. */
+/** After the documents load: tick every one except those the user unticked before. */
 export function restoreSelection(
   documentIds: readonly string[],
   deselectedIds: readonly string[],

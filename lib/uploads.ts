@@ -55,7 +55,7 @@ export function isIdList(value: unknown): value is string[] {
  * Index an extracted upload with `embed`, or `discard` it when indexing fails partway: its
  * first batches are already stored, but it never reaches the list, so a retry couldn't
  * replace it and a partial copy would show up after a reload. The discard is best effort,
- * and the indexing error, not the discard's, is what the student sees.
+ * and the indexing error, not the discard's, is what the user sees.
  */
 export async function embedOrDiscard(
   embed: () => Promise<void>,

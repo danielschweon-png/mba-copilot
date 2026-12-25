@@ -76,7 +76,7 @@ const WAIT = "Another change is still running. Try again once it's done.";
 /** A private drag type, so dropping on the chat box doesn't paste an ID into it. */
 const DRAG_TYPE = 'application/x-mba-copilot-item';
 
-/** Build the folder tree from the documents' paths plus the student's empty folders. */
+/** Build the folder tree from the documents' paths plus the user's empty folders. */
 function buildTree(documents: Document[], folders: string[]): TreeNode {
   const root: TreeNode = {
     name: 'My Documents',

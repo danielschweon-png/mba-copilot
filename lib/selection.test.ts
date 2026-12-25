@@ -38,7 +38,7 @@ test('the scope label says what will be searched', () => {
   assert.equal(scopeLabel([], [], false), 'your documents');
 });
 
-test('a reload ticks every document except the ones the student unticked', () => {
+test('a reload ticks every document except the ones the user unticked', () => {
   assert.deepEqual(restoreSelection(['a', 'b', 'c'], ['b', 'gone']), ['a', 'c']);
 });
 

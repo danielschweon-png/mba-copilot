@@ -5,7 +5,7 @@
 import { parseEnv } from 'node:util';
 import { planEnvPush, REQUIRED_ENV_NAMES } from './env-push-lib.mjs';
 
-/** The two places students get an AI key, and the API each one serves. */
+/** The two places users get an AI key, and the API each one serves. */
 export const BASE_URLS = {
   cbs: 'https://cbsai.business.columbia.edu/api/v1',
   openai: 'https://api.openai.com/v1',
@@ -120,7 +120,7 @@ function placeholderValues(exampleText) {
 }
 
 /**
- * Check what the student typed on the key page. A field may be left blank when
+ * Check what the user typed on the key page. A field may be left blank when
  * its value is already saved. Returns plain-English messages keyed by field.
  *
  * @param {{ provider: string, aiKey: string, pineconeKey: string, password: string }} form
@@ -132,7 +132,7 @@ export function validateForm(form, saved, exampleText = '') {
   const errors = {};
   const placeholders = placeholderValues(exampleText);
   placeholders.add('xxxxxxxxxxxx');
-  placeholders.add('your-instructor-provided-key');
+  placeholders.add('your-ai-key');
 
   if (!Object.hasOwn(BASE_URLS, form.provider)) {
     errors.provider = 'Choose where your AI key comes from.';
@@ -322,7 +322,7 @@ export async function ensureIndex(apiKey, name, options = {}) {
 export async function checkAiKey(baseUrl, apiKey, options = {}) {
   const doFetch = options.fetch ?? fetch;
   // OpenAI shows a key only once, so a refused OpenAI key comes from the
-  // student's saved copy or a new key; a CBS key can be copied again.
+  // user's saved copy or a new key; a CBS key can be copied again.
   const again =
     baseUrl === BASE_URLS.openai
       ? `Paste it again from where you saved it, or make a new one at ${KEY_SOURCES.openai}`

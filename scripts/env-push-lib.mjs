@@ -26,7 +26,7 @@ export const PLACEHOLDER_CHECKED_NAMES = [
 /**
  * Every value `.env.example` shows for each name, including on commented-out
  * assignment lines (`# OPENAI_API_KEY=sk-xxxxxxxxxxxx` is the template's Option 2):
- * a student who uncomments a line without filling it in still holds a placeholder.
+ * a user who uncomments a line without filling it in still holds a placeholder.
  *
  * @param {string} exampleText
  * @returns {Map<string, Set<string>>}
@@ -51,7 +51,7 @@ function examplePlaceholderValues(exampleText) {
  * Decide what can be pushed: the required values, which are missing, and
  * which still hold the `.env.example` placeholder.
  *
- * @param {string} envText - contents of the student's `.env`
+ * @param {string} envText - contents of the user's `.env`
  * @param {string} exampleText - contents of `.env.example`
  * @returns {{ values: Record<string, string>, missing: string[], placeholders: string[] }}
  */

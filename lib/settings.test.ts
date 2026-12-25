@@ -24,7 +24,7 @@ test('a saved copy of an old default prompt gives way to the current default', (
   assert.equal(read(saved).system_prompt, DEFAULT_SETTINGS.system_prompt);
 });
 
-test('a prompt the student wrote is kept', () => {
+test('a prompt the user wrote is kept', () => {
   assert.equal(read(JSON.stringify({ system_prompt: 'Answer in French.' })).system_prompt, 'Answer in French.');
 });
 

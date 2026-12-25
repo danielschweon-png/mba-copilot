@@ -27,13 +27,13 @@ test('blobPathnameFromUrl rejects other hosts, plain http and non-URLs', () => {
   }
 });
 
-test('the part-upload message tells the student to use a Private, connected store', () => {
+test('the part-upload message tells the user to use a Private, connected store', () => {
   assert.match(BLOB_UPLOAD_ERROR_MESSAGE, /Private/);
   assert.match(BLOB_UPLOAD_ERROR_MESSAGE, /connect/i);
   assert.match(BLOB_UPLOAD_ERROR_MESSAGE, /Logs/);
 });
 
 test('the part-upload message never suggests copying a Blob token', () => {
-  // The SDK's own errors say "set BLOB_READ_WRITE_TOKEN"; students must connect the store instead.
+  // The SDK's own errors say "set BLOB_READ_WRITE_TOKEN"; users must connect the store instead.
   assert.doesNotMatch(BLOB_UPLOAD_ERROR_MESSAGE, /token/i);
 });

@@ -32,9 +32,9 @@ export function blobPathnameFromUrl(url: string): string {
 }
 
 /**
- * Student-facing message when a part can't be stored: usually a Public store, or none
+ * User-facing message when a part can't be stored: usually a Public store, or none
  * connected. It leaves out the SDK's own error text, which the server logs: that text
- * tells people to set BLOB_READ_WRITE_TOKEN, and students should connect the store instead.
+ * tells people to set BLOB_READ_WRITE_TOKEN, and users should connect the store instead.
  */
 export const BLOB_UPLOAD_ERROR_MESSAGE =
   'Could not store this part of the upload. Make sure your Vercel Blob store is Private and ' +

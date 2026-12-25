@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// `npm run doctor` — checks every piece of a student's MBA Copilot and says,
+// `npm run doctor` — checks every piece of a user's MBA Copilot and says,
 // in plain English, how to fix what isn't working. Read-only: it never creates,
 // changes, or deletes anything. Its output holds no secret (every line is
-// redacted), so a student can paste it to an instructor or their agent.
+// redacted), so a user can paste it to their agent or whoever is helping them.
 //
 // Usage: npm run doctor [-- --project <name-or-id> --scope <team>]
 import { spawn } from 'node:child_process';
@@ -232,7 +232,7 @@ async function checkVercel() {
   else if (site === 'wall') {
     fail(
       'Your site is up',
-      `Vercel’s login wall is on, so classmates can’t reach your sign-in page. Your copilot has its own password, so ask your agent to run "npx vercel project protection disable ${project.name} --sso".`,
+      `Vercel’s login wall is on, so people you share it with can’t reach your sign-in page. Your copilot has its own password, so ask your agent to run "npx vercel project protection disable ${project.name} --sso".`,
     );
   } else if (site === 'missing') {
     fail('Your site is up', 'There is no live version yet. Ask your agent to run "npx vercel deploy --prod --yes".');

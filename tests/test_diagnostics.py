@@ -51,7 +51,7 @@ def test_diagnostics_blob_ok_with_read_write_token_only(monkeypatch):
 
 
 def test_diagnostics_flags_missing_blob_storage(monkeypatch):
-    """No connected store is reported, telling the student to connect a Private store."""
+    """No connected store is reported, telling the user to connect a Private store."""
     monkeypatch.setattr(backend.config, "OPENAI_API_KEY", "sk-test")
     monkeypatch.setattr(backend.config, "PINECONE_API_KEY", "pc-test")
     monkeypatch.delenv("BLOB_STORE_ID", raising=False)
